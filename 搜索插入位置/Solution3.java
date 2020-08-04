@@ -15,7 +15,7 @@ ex:
 输入: [1,3,5,6], 0
 输出: 0
  */
-class Solution {
+class Solution3 {
     public int searchInsert(int[] nums, int target) {
         for (int i = 0; i < nums.length; i++) {
             //搜索小于数

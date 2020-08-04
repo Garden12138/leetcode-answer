@@ -21,10 +21,13 @@
  */
 class Solution4 {
     public void rotate(int[][] matrix) {
-        //计算旋转循环对角线上起始坐标的范围，在坐标范围内进行旋转循环
+        //计算矩阵对角线最后一个起始坐标
         int coordinate = ((matrix.length) / 2) - 1;
-        for (int i = 0; i < matrix.length; i++) {
-            for (int j = 0; j < matrix[i].length; j++) {
+        //环数遍历
+        for(int i = 0,j = 0; i <= coordinate && i == j;) {
+            //计算单环遍历边界值
+            int boundary = (matrix.length - 1) - i;
+            while (j < boundary){
                 //旋转循环
                 //使用大写I,J作为循环标记
                 int I = i;
@@ -43,22 +46,22 @@ class Solution4 {
                     //更新上一次取值
                     lastTmp = curTmp;
                     //更新旋转坐标[I,J] => [I,len - J]
+                    int lastI = I;
                     I = J;
-                    J = matrix.length - I;
-                } while (I != endi && J != endj);
+                    J = (matrix.length - 1) - lastI;
+                } while (!(I == endi && J == endj));
+                //最后一个旋转
+                //赋值上一次取值
+                matrix[I][J] = lastTmp;
+                j++;
             }
-        }
-
-        for (int i = 0; i < matrix.length; i++) {
-            for (int j = 0; j < matrix[i].length; j++) {
-                System.err.print(matrix[i][j] + " ");
-            }
-            System.err.println();
+            i += 1;
+            j = i;
         }
     }
 
     public static void main(String[] args) {
         Solution4 solution4 = new Solution4();
-        solution4.rotate(new int[][]{{1,2,3},{4,5,6},{7,8,9}});
+        solution4.rotate(new int[][]{{5,1,9,11},{2,4,8,10},{13,3,6,7},{15,14,12,16}});
     }
 }

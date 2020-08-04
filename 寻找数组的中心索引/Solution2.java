@@ -11,7 +11,7 @@ ex:
 nums = [1, 7, 3, 6, 5, 6]
 输出：3
  */
-class Solution {
+class Solution2 {
     public int pivotIndex(int[] nums) {
         if (nums.length == 0) {
             return -1;
