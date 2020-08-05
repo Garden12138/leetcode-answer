@@ -1,3 +1,5 @@
+package 合并区间;
+
 import java.util.Arrays;
 
 /**
