@@ -16,7 +16,7 @@ package 寻找旋转排序数组中的最小值;
  *
  * Created by Garden on 2020-08-23 09:47
  */
-public class Solution19 {
+public class Solution20 {
 
     public int findMin(int[] nums) {
         //设数组最后一位元素为最大值，向前遍历，若当前大于最大值，则当前后一位为最小元素【升序不重复数组特点】
@@ -30,8 +30,8 @@ public class Solution19 {
     }
 
     public static void main(String[] args) {
-        Solution19 solution19 = new Solution19();
-        System.err.println(solution19.findMin(new int[]{2,1}));
+        Solution20 solution20 = new Solution20();
+        System.err.println(solution20.findMin(new int[]{2,1}));
     }
 
 }
