@@ -31,73 +31,80 @@ import java.util.List;
  */
 public class MyCircularQueue {
 
+    /**
+     * 队列存储结构
+     */
     private int[] queue;
+    /**
+     * 队首索引 队尾tail = (head + (count - 1)) % queue.length
+     */
     private int head;
-    private int tail;
+    /**
+     * 队列长度
+     */
+    private int count;
 
     /** Initialize your data structure here. Set the size of the queue to be k. */
     public MyCircularQueue(int k) {
-        queue = new int[k];
-        head = -1;
-        tail = -1;
+        this.queue = new int[k];
+        this.head = 0;
+        this.count = 0;
     }
 
     /** Insert an element into the circular queue. Return true if the operation is successful. */
     public boolean enQueue(int value) {
+        //队满，入队失败
         if (isFull()){
             return false;
         }
-        ++tail;
-        if (tail > queue.length - 1){
-            tail = 0;
-        }
-        queue[tail] = value;
-        head = head == -1 ? head++ : head;
+        //队尾后一位入队，队列长度递增
+        this.queue[(this.head + (this.count)) % this.queue.length] = value;
+        this.count++;
         return true;
     }
 
     /** Delete an element from the circular queue. Return true if the operation is successful. */
     public boolean deQueue() {
+        //队空，出队失败
         if (isEmpty()){
             return false;
         }
-        if (head == tail){
-            head = -1;
-            tail = -1;
-            return true;
-        }
-        head++;
-        if (head > queue.length - 1) {
-            head = 0;
-        }
+        //移动队首位置，队列长度递减
+        this.head = (this.head + 1) % this.queue.length;
+        this.count--;
         return true;
     }
 
     /** Get the front item from the queue. */
     public int Front() {
+        //队空，返回-1
         if (isEmpty()){
             return -1;
         }
-        return queue[head];
+        //返回队首
+        return this.queue[this.head];
     }
 
     /** Get the last item from the queue. */
     public int Rear() {
+        //队空，返回-1
         if (isEmpty()){
             return -1;
         }
-        return queue[tail];
+        //返回队尾
+        return this.queue[(this.head + (this.count - 1)) % this.queue.length];
     }
 
     /** Checks whether the circular queue is empty or not. */
     public boolean isEmpty() {
-        return !isFull();
+        //当队列长度等于零时，队空
+        return this.count == 0;
     }
 
     /** Checks whether the circular queue is full or not. */
     public boolean isFull() {
-        return (head < tail && (tail - head + 1) == queue.length)
-                || (head > tail && (tail + 1 + queue.length - 1 - head + 1) == queue.length) ? true : false;
+        //当队列长度等于存储容量时，队满
+        return this.count == this.queue.length;
     }
 
     public static void main(String[] args) {
