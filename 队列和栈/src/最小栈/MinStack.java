@@ -46,26 +46,18 @@ public class MinStack {
     }
 
     public void pop() {
-        if (!this.stack.isEmpty()) {
-            Integer outStackElement = this.stack.pop();
-            if (outStackElement.equals(this.minStack.peek())){
-                this.minStack.pop();
-            }
+        Integer outStackElement = this.stack.pop();
+        if (outStackElement.equals(this.minStack.peek())){
+            this.minStack.pop();
         }
     }
 
     public int top() {
-        if (!this.stack.isEmpty()) {
-            return this.stack.peek();
-        }
-        return Integer.parseInt(null);
+        return this.stack.peek();
     }
 
     public int getMin() {
-        if (!this.minStack.isEmpty()) {
-            return this.minStack.peek();
-        }
-        return Integer.parseInt(null);
+        return this.minStack.peek();
     }
 
 
