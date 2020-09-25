@@ -21,35 +21,61 @@ import java.util.Stack;
  */
 public class Solution36 {
 
-    public List<Integer> preorderTraversal(TreeNode root) {
-        //使用深度优先搜索遍历（DFS）
+    //声明辅助列表，用于返回前序遍历顺序值
+    private List<Integer> recursionRes = new ArrayList<>();
 
-        //声明辅助栈，用于存储树节点
-        Stack<TreeNode> stack = new Stack<>();
+    public List<Integer> preorderTraversalByIteration(TreeNode root) {
+        //使用深度优先搜索遍历（DFS）- 迭代解法
+
         //声明辅助列表，用于返回前序遍历顺序值
-        List<Integer> res = new ArrayList<>();
+        List<Integer> iterationRes = new ArrayList<>();
 
         //判空
         if (null == root) {
-            return res;
+            return iterationRes;
         }
-        stack.push(root);
 
-        //遍历
-        while (!stack.isEmpty()) {
-            TreeNode currNode = stack.pop();
-            res.add(currNode.val);
-            //栈先进后出，前序序列优先处理左节点，故后进栈
-            if (null != currNode.right) {
-                stack.push(currNode.right);
+        //声明辅助栈，用于存储树节点
+        Stack<TreeNode> stack = new Stack<>();
+        //声明当前节点
+        TreeNode currNode = root;
+
+        //深度遍历
+        while (null != currNode || !stack.isEmpty()) {
+            while (null != currNode) {
+                stack.push(currNode);
+                //前序
+                iterationRes.add(currNode.val);
+                currNode = currNode.left;
             }
-            if (null != currNode.left) {
-                stack.push(currNode.left);
-            }
+            currNode = stack.pop();
+            currNode = currNode.right;
         }
 
         //返回结果
-        return res;
+        return iterationRes;
+    }
+
+    public List<Integer> preorderTraversalByRecursion(TreeNode root) {
+        //使用深度优先搜索遍历（DFS）- 递归解法
+
+        dfs(root);
+
+        return this.recursionRes;
+    }
+    private void dfs(TreeNode root) {
+
+        //判空
+        if (null == root) {
+            return;
+        }
+
+        //深度遍历
+        //前序
+        this.recursionRes.add(root.val);
+        dfs(root.left);
+        dfs(root.right);
+
     }
 
 }
