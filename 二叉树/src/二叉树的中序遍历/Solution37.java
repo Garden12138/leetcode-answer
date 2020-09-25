@@ -21,28 +21,59 @@ import java.util.Stack;
  */
 public class Solution37 {
 
-    public List<Integer> inorderTraversal(TreeNode root) {
-        //使用深度优先搜索遍历
-        //使用显示栈stack以及while循环模拟实现递归
+    //声明辅助列表，用于返回中序遍历顺序值
+    private List<Integer> recursionRes = new ArrayList<>();
 
-        //声明结果集
-        List<Integer> res = new ArrayList<>();
-        //声明显示栈辅助实现DFS
+    public List<Integer> inorderTraversalByIteration(TreeNode root) {
+        //使用深度优先搜索遍历（DFS）- 迭代解法
+
+        //声明辅助列表，用于返回中序遍历顺序值
+        List<Integer> iterationRes = new ArrayList<>();
+
+        //判空
+        if (null == root) {
+            return iterationRes;
+        }
+
+        //声明辅助栈，用于存储树节点
         Stack<TreeNode> stack = new Stack<>();
         //声明当前节点
-        TreeNode curNode = root;
+        TreeNode currNode = root;
 
-        //模拟递归
-        while (null != curNode || !stack.isEmpty()) {
-            while (null != curNode) {
-                stack.push(curNode);
-                curNode = curNode.left;
+        //深度遍历
+        while (null != currNode || !stack.isEmpty()) {
+            while (null != currNode) {
+                stack.push(currNode);
+                currNode = currNode.left;
             }
-            curNode = stack.pop();
-            res.add(curNode.val);
-            curNode = curNode.right;
+            currNode = stack.pop();
+            iterationRes.add(currNode.val);
+            currNode = currNode.right;
         }
-        return res;
+
+        //返回结果
+        return iterationRes;
+    }
+
+    public List<Integer> inorderTraversalByRecursion(TreeNode root) {
+        //使用深度优先搜索遍历（DFS）- 递归解法
+
+        dfs(root);
+
+        return this.recursionRes;
+    }
+
+    private void dfs(TreeNode root) {
+
+        //判空
+        if (null == root) {
+            return;
+        }
+
+        //深度遍历
+        dfs(root.left);
+        this.recursionRes.add(root.val);
+        dfs(root.right);
     }
 
 }
