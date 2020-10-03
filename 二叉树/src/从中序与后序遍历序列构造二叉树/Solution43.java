@@ -27,7 +27,7 @@ public class Solution43 {
     //后序遍历数组当前节点下标，从最后一个节点开始，每个节点为根节点
     private int postCurrIndex;
 
-    //全局后续遍历数组
+    //全局后序遍历数组
     private int[] postorder;
     //全局中序遍历数组
     private int[] inorder;
