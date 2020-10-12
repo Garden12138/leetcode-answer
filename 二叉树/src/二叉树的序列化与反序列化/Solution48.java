@@ -27,15 +27,13 @@ public class Solution48 {
     public String serialize(TreeNode root) {
         //层序遍历，存储节点
 
-        //声明序列化数组，用于存储序列化后元素
-        List<Integer> serializeList = new ArrayList<>();
-
-        //判空
+        //判空，符号#代表为空
         if (null == root) {
-            return serializeList.toString();
+            return "#";
         }
 
         //遍历
+        StringBuffer resBuff = new StringBuffer();
         Queue<TreeNode> queue =  new LinkedList<>();
         queue.offer(root);
         while (!queue.isEmpty()) {
@@ -43,16 +41,16 @@ public class Solution48 {
             for (int i = 0; i < levelSize; i++) {
                 TreeNode currNode = queue.poll();
                 if (null != currNode) {
-                    serializeList.add(currNode.val);
+                    resBuff.append(currNode.val + ",");
                     queue.offer(currNode.left);
                     queue.offer(currNode.right);
                 }else {
-                    serializeList.add(null);
+                    resBuff.append("#,");
                 }
             }
         }
 
-        return serializeList.toString();
+        return resBuff.toString();
     }
 
     // Decodes your encoded data to tree.
@@ -60,12 +58,11 @@ public class Solution48 {
         //根据层序遍历结果，构建二叉树
 
         //判空
-        if (null ==  data) {
+        if ("#".equals(data)) {
             return null;
         }
 
         //层序遍历结果转值数组
-        data = data.replace("[","").replace("]","");
         String[] vals = data.split(",");
 
         //遍历
@@ -75,12 +72,12 @@ public class Solution48 {
 
         for (int i = 1; i < vals.length; i++) {
             TreeNode parentNode = queue.poll();
-            if (null != vals[i]) {
+            if (!"#".equals(vals[i])) {
                 TreeNode left = new TreeNode(Integer.parseInt(vals[i]));
                 parentNode.left = left;
                 queue.offer(left);
             }
-            if (null != vals[++i]) {
+            if (!"#".equals(vals[++i])) {
                 TreeNode right = new TreeNode(Integer.parseInt(vals[i]));
                 parentNode.right = right;
                 queue.offer(right);
