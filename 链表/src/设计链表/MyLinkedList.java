@@ -89,26 +89,17 @@ public class MyLinkedList {
         if (index < 0) {
             index = 0;
         }
-
-        if (index == 0) {
-            ++this.size;
-            ListNode currNode = this.head;
-            ListNode newNode = new ListNode(val);
-            newNode.next = currNode;
-            this.head = newNode;
+        ++this.size;
+        ListNode preNode = this.head;
+        for(int i = 0; i < index; ++i) {
+            preNode = preNode.next;
         }
-
-        if (index > 0) {
-            ++this.size;
-            ListNode preNode = this.head;
-            for(int i = 0; i < index; ++i) {
-                preNode = preNode.next;
-            }
-            ListNode newNode = new ListNode(val);
-            newNode.next = preNode.next;
-            preNode.next = newNode;
-            return;
-        }
+        ListNode newNode = new ListNode(val);
+        newNode.next = preNode.next;
+        preNode.next = newNode;
+        System.err.println(this.head.val);
+        System.err.println(this.head.next.val);
+        return;
     }
 
     /** Delete the index-th node in the linked list, if the index is valid. */
@@ -117,29 +108,12 @@ public class MyLinkedList {
         if (index < 0 || index >= this.size) {
             return;
         }
-
-        if (index == 0) {
-            this.size--;
-            this.head = this.head.next;
-        }else {
-            this.size--;
-            ListNode preNode = this.head;
-            for(int i = 0; i < index; ++i) {
-                preNode = preNode.next;
-            }
-            preNode.next = preNode.next.next;
+        this.size--;
+        ListNode preNode = this.head;
+        for(int i = 0; i < index; ++i) {
+            preNode = preNode.next;
         }
+        preNode.next = preNode.next.next;
 
     }
-
-    public static void main(String[] args) {
-        MyLinkedList linkedList = new MyLinkedList();
-        linkedList.addAtHead(1);
-        linkedList.addAtTail(3);
-        linkedList.addAtIndex(1,2);   //链表变为1-> 2-> 3
-        System.err.println(linkedList.get(1));            //返回2
-        linkedList.deleteAtIndex(1);  //现在链表是1-> 3
-        System.err.println(linkedList.get(1));            //返回3
-    }
-
 }
