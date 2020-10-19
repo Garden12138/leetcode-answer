@@ -10,7 +10,7 @@ package 设计链表;
  * deleteAtIndex(index)：如果索引 index 有效，则删除链表中的第 index 个节点。
  *
  * 示例：
- * 设计链表.MyLinkedList linkedList = new 设计链表.MyLinkedList();
+ * 设计链表.SingleLinkedList linkedList = new 设计链表.SingleLinkedList();
  * linkedList.addAtHead(1);
  * linkedList.addAtTail(3);
  * linkedList.addAtIndex(1,2);   //链表变为1-> 2-> 3
@@ -27,7 +27,7 @@ package 设计链表;
  *
  * Created by Garden on 2020/10/14.
  */
-public class MyLinkedList {
+public class SingleLinkedList {
 
     /**
      * 链表节点
@@ -50,7 +50,7 @@ public class MyLinkedList {
     private ListNode head;
 
     /** Initialize your data structure here. */
-    public MyLinkedList() {
+    public SingleLinkedList() {
         this.size = 0;
         this.head = new ListNode(0);
     }
@@ -97,9 +97,6 @@ public class MyLinkedList {
         ListNode newNode = new ListNode(val);
         newNode.next = preNode.next;
         preNode.next = newNode;
-        System.err.println(this.head.val);
-        System.err.println(this.head.next.val);
-        return;
     }
 
     /** Delete the index-th node in the linked list, if the index is valid. */
