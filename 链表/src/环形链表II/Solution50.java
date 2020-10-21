@@ -16,42 +16,45 @@ public class Solution50 {
 
     public ListNode detectCycle(ListNode head) {
         //使用快慢指针循环遍历
-        // 第一个节点为慢指针起始位置，第二个节点为快指针起始位置
+        // 第一个节点为快慢指针起始位置
         // 慢指针偏移量为1，快指针偏移量为2
 
         //判空
-        if (null == head || null == head.next) {
+        if (null == head) {
             return null;
         }
+
         //初始化快慢指针起始位置
         ListNode slowPoint = head;
-        ListNode fastPoint = head.next;
+        ListNode fastPoint = head;
 
-        //初始化存储快指针轨迹队列以及辅助判断是否已访问的哈希表
-        Queue<ListNode> queue = new LinkedList<>();
-        Set<ListNode> visitedSet = new HashSet<>();
 
-        //循环遍历，若快慢指针不相等则指针偏移
-        while (slowPoint != fastPoint) {
+        //循环遍历
+        while (true) {
             //判断快指针是否抵达终点，若是则该链表不是环形链表
             if (null == fastPoint || null == fastPoint.next) {
                 return null;
             }
-            //存储快指针轨迹
-            queue.offer(fastPoint);
             //指针偏移
             slowPoint = slowPoint.next;
             fastPoint = fastPoint.next.next;
-        }
-        //快指针遇上慢指针，该链表是环形链表
-        while (!queue.isEmpty()) {
-            ListNode node = queue.poll();
-            if (visitedSet.contains(node)) {
-                return node;
+            //判断快指针是否追上慢指针，若是则该链表是环形链表
+            if (slowPoint == fastPoint) {
+                break;
             }
-            visitedSet.add(node);
         }
-        return null;
+
+        //链表为环形链表，假设进环前的路径长度为a，环路径长度为b。
+        // 快指针与慢指针存在以下关系：快指针每次行走的路径长度为慢指针的两倍：f = 2s；快指针与慢指针相遇时，快指针比慢指针多走路径长度：f = s + nb。（n为环数整数倍）
+        // 由以上关系可得：快指针与慢指针相遇时，s = nb，f = 2nb；走完整个环形链表可表示为a + nb。
+        // 综上所诉，当快指针与慢指针相遇时，慢指针已走了s = nb，此时只要再走a就可以到达环形入口，正好从开始位置走到环形入口也为a。
+        // 故将快指针重置起始节点与慢指针以相同的偏移量1移动，若相遇则此时此节点为环形入口节点。
+        fastPoint = head;
+        while (fastPoint != slowPoint) {
+            slowPoint = slowPoint.next;
+            fastPoint = fastPoint.next;
+        }
+        return fastPoint;
     }
 
 }
