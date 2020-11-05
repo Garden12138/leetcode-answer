@@ -23,39 +23,34 @@ package 旋转链表;
  */
 public class Solution61 {
 
-    private ListNode preNode;
-    private ListNode curNode;
-
     public ListNode rotateRight(ListNode head, int k) {
-        //判空或无偏移
-        if (null == head || 0 == k || (null == head.next && k == 1)) {
-            return head;
+        //判空
+        if (null == head) {
+            return null;
         }
-        //声明伪头节点
-        ListNode firstNode = new ListNode(0);
-        firstNode.next = head;
-        //声明当前节点及其前一节点
-        preNode = firstNode;
-        curNode = head;
-        movePreAndCurNode();
-        //旋转
-        for (int i = 0; i < k; i++) {
-            curNode.next = firstNode.next;
-            firstNode.next = curNode;
-            preNode.next = null;
-            preNode = firstNode;
-            curNode = preNode.next;
-            movePreAndCurNode();
+        //使用快慢指针遍历
+        //声明快慢指针
+        ListNode fastNode = head;
+        ListNode slowNode = head;
+        //计算链表长度
+        int len = 1;
+        while (null != fastNode.next) {
+            len++;
+            fastNode = fastNode.next;
         }
-        return firstNode.next;
-    }
-
-    public void movePreAndCurNode() {
-        //将当前节点指向最后一个节点，当前节点前一节点指向最后第二个节点
-        while (null != curNode.next) {
-            preNode = curNode;
-            curNode = curNode.next;
+        //构成环
+        fastNode.next = head;
+        //计算慢指针移动步数
+        int slowNodeStep = len - k % len;
+        //慢指针走移动步数少一步到达新头指针的前一位，断开环
+        slowNodeStep -= 1;
+        while (slowNodeStep > 0) {
+            slowNode = slowNode.next;
+            slowNodeStep--;
         }
+        ListNode newHeadNode = slowNode.next;
+        slowNode.next = null;
+        return newHeadNode;
     }
 
 }
