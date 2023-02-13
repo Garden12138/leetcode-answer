@@ -27,6 +27,9 @@ import java.util.Stack;
  *
  * @author Garden
  * @date: 2023/2/13 20:41
+ *
+ * 后续优化：https://leetcode.cn/problems/plus-one/submissions/402083044/
+ *
  */
 public class Solution81 {
 
