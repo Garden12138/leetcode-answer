@@ -69,6 +69,24 @@ public class Solution81 {
         return result;
     }
 
+//    public int[] plusOne(int[] digits) {
+//        // 从最后一位起，遍历数组
+//        for (int i = digits.length - 1; i >= 0; i --){
+//            //若最后一位不为9
+//            if (digits[i] != 9){
+//                digits[i]++;
+//                return digits;
+//            }else{
+//                digits[i] = 0;
+//            }
+//        }
+//
+//        // 数组中都是9时
+//        int[] new_digits = new int[digits.length + 1];
+//        new_digits[0] = 1;
+//        return new_digits;
+//    }
+
 
     public static void main(String[] args) {
         Solution81 solution81 = new Solution81();
