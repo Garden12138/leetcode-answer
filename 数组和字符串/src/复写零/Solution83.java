@@ -1,5 +1,8 @@
 package 复写零;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 给你一个长度固定的整数数组 arr ，请你将该数组中出现的每个零都复写一遍，并将其余的元素向右平移。
  * 注意：请不要在超过该数组长度的位置写入元素。请对输入的数组 就地 进行上述修改，不要从函数返回任何东西。
@@ -18,27 +21,25 @@ package 复写零;
  * 1 <= arr.length <= 10
  * 0 <= arr[i] <= 9
  *
+ * 解题思路：借助可变长度的List集合，将原元素添加至集合，遇到0元素则追加0元素，最后根据原数组长度将集合元素更新至数组里
+ *
  * @author Garden
  * @date: 2023/2/15 20:45
  */
 public class Solution83 {
 
     public void duplicateZeros(int[] arr) {
-        for (int i = 0; i < arr.length - 1; ) {
+        // 借助可变长度的List集合
+        List<Integer> list = new ArrayList<>();
+        int n = arr.length;
+        for (int i = 0; i < n; i++) {
+            list.add(arr[i]);
             if (arr[i] == 0) {
-                // 设置重复零
-                int tmp = arr[i + 1];
-                arr[i + 1] = 0;
-                // 移动零后面元素
-                for (int j = i + 2; j < arr.length; j++) {
-                    int t = arr[j];
-                    arr[j] = tmp;
-                    tmp = t;
-                }
-                i += 2;
-            } else {
-                i++;
+                list.add(0);
             }
+        }
+        for (int i = 0; i < n; i++) {
+            arr[i] = list.get(i);
         }
     }
 

@@ -28,6 +28,7 @@ import java.util.Stack;
  * @author Garden
  * @date: 2023/2/13 20:41
  *
+ * 解题思路：最后一位不为9直接加1后返回，为9则继续往前遍历，当循环遍历完毕则出现数组中都为9999的情况，需创建[]{1,0,0,0,0}的特定数组
  *
  */
 public class Solution81 {
