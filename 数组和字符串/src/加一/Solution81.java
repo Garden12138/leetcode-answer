@@ -28,65 +28,26 @@ import java.util.Stack;
  * @author Garden
  * @date: 2023/2/13 20:41
  *
- * 后续优化：https://leetcode.cn/problems/plus-one/submissions/402083044/
  *
  */
 public class Solution81 {
 
     public int[] plusOne(int[] digits) {
-        // 特殊情况：数组只有一个元素且为0
-        if (digits.length == 1 && digits[0] == 0) {
-            return new int[]{1};
-        }
-        Stack<Integer> stack = new Stack<>();
-        int e = digits[digits.length - 1] + 1;
-        boolean goahead = e == 10;
-        if (goahead) {
-            stack.push(0);
-        } else {
-            stack.push(e);
-        }
-        for (int i = digits.length - 2; i >= 0; i--) {
-            if (goahead) {
-                e = digits[i] + 1;
-                goahead = e == 10;
-                if (goahead) {
-                    stack.push(0);
-                } else {
-                    stack.push(e);
-                }
-            } else {
-                stack.push(digits[i]);
+        // 从最后一位起，遍历数组
+        for (int i = digits.length - 1; i >= 0; i --){
+            //若最后一位不为9
+            if (digits[i] != 9){
+                digits[i]++;
+                return digits;
+            }else{
+                digits[i] = 0;
             }
         }
-        if (goahead) {
-            stack.push(1);
-        }
-        int[] result = new int[stack.size()];
-        for (int i = 0; i < result.length; i++) {
-            result[i] = stack.pop();
-        }
-        return result;
+        // 数组中都是9时
+        int[] new_digits = new int[digits.length + 1];
+        new_digits[0] = 1;
+        return new_digits;
     }
-
-//    public int[] plusOne(int[] digits) {
-//        // 从最后一位起，遍历数组
-//        for (int i = digits.length - 1; i >= 0; i --){
-//            //若最后一位不为9
-//            if (digits[i] != 9){
-//                digits[i]++;
-//                return digits;
-//            }else{
-//                digits[i] = 0;
-//            }
-//        }
-//
-//        // 数组中都是9时
-//        int[] new_digits = new int[digits.length + 1];
-//        new_digits[0] = 1;
-//        return new_digits;
-//    }
-
 
     public static void main(String[] args) {
         Solution81 solution81 = new Solution81();
