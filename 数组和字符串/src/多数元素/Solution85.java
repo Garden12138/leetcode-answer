@@ -1,7 +1,5 @@
 package 多数元素;
 
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * 给定一个大小为 n 的数组nums ，返回其中的多数元素。多数元素是指在数组中出现次数 大于⌊ n/2 ⌋的元素。
@@ -22,26 +20,29 @@ import java.util.Map;
  * <p>
  * 进阶：尝试设计时间复杂度为 O(n)、空间复杂度为 O(1) 的算法解决此问题
  *
+ * 解题思路：摩尔投票法，默认选择第一个元素，若遇到相同的元素则计数+1，否则计数-1，此时若元素计数为0，则选择当前元素。此方法适用于数组中求众数的场景
+ *
  * @author Garden
  * @date: 2023/2/17 21:04
  */
 public class Solution85 {
 
     public int majorityElement(int[] nums) {
-        int halfCount = nums.length / 2;
-        Map<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            int element = nums[i];
-            int count = map.getOrDefault(element, 0);
-            count++;
-            map.put(element, count);
-        }
-        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
-            if (entry.getValue() > halfCount) {
-                return entry.getKey();
+        int n = nums.length;
+        int num = nums[0];
+        int count = 1;
+        for (int i = 1; i < n; i++) {
+            if (num == nums[i]) {
+                count++;
+            } else {
+                count--;
+                if (count == 0) {
+                    num = nums[i];
+                    count = 1;
+                }
             }
         }
-        return 0;
+        return num;
     }
 
     public static void main(String[] args) {
