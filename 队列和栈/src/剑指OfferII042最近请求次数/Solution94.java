@@ -52,7 +52,7 @@ public class Solution94 {
         requests.add(t);
         int left = t - 3000;
         while (requests.peek() < left) {
-            requests.pop();
+            requests.pollFirst();
         }
         return requests.size();
     }
