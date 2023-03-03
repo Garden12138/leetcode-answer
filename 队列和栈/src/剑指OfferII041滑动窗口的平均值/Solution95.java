@@ -27,7 +27,7 @@ import java.util.Deque;
  * 1 <= size <= 1000
  * -105 <= val <= 105
  * 最多调用 next 方法 104 次
- * TODO 待优化
+ *
  * @author Garden
  * @date: 2023/3/2 21:29
  */
