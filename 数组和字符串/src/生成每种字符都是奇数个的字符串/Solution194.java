@@ -28,14 +28,14 @@ package 生成每种字符都是奇数个的字符串;
  */
 public class Solution194 {
 
-    public String generateTheString(int n) {
-        StringBuffer ans = new StringBuffer();
-        if (n % 2 == 1) {
-            ans.append("a".repeat(n));
-        } else {
-            ans.append("a".repeat(n - 1)).append("b");
-        }
-        return ans.toString();
-    }
+//    public String generateTheString(int n) {
+//        StringBuffer ans = new StringBuffer();
+//        if (n % 2 == 1) {
+//            ans.append("a".repeat(n));
+//        } else {
+//            ans.append("a".repeat(n - 1)).append("b");
+//        }
+//        return ans.toString();
+//    }
 
 }
