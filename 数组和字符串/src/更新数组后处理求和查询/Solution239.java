@@ -65,6 +65,12 @@ public class Solution239 {
     public static void main(String[] args) {
         Solution239 solution239 = new Solution239();
         System.out.println(solution239.handleQuery(new int[]{1, 0, 1}, new int[]{0, 0, 0}, new int[][]{{1, 1, 1}, {2, 1, 0}, {3, 0, 0}})[0]);
+        BitSet set = new BitSet(4);
+        set.set(0);
+        set.set(1);
+        set.set(2);
+        set.set(3);
+        System.out.println(set.cardinality());
     }
 
 }
