@@ -31,7 +31,7 @@ package 验证回文串;
  * @author Garden
  * @date: 2023/8/19 15:37
  */
-public class Solution262 {
+public class Solution263 {
 
     public boolean isPalindrome(String s) {
         if ("".equals(s.trim())) {

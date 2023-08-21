@@ -32,7 +32,7 @@ package 删除子串后的字符串最小长度;
  * @author Garden
  * @date: 2023/8/20 17:09
  */
-public class Solution263 {
+public class Solution264 {
 
     public int minLength(String s) {
         int[] stack = new int[s.length()];
