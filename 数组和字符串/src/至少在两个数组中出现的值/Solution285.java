@@ -1,5 +1,6 @@
 package 至少在两个数组中出现的值;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -39,25 +40,24 @@ import java.util.stream.Collectors;
 public class Solution285 {
 
     public List<Integer> twoOutOfThree(int[] nums1, int[] nums2, int[] nums3) {
-        Set<Integer> ans = new HashSet<>();
-        ans.addAll(getPublicNums(nums1, nums2));
-        ans.addAll(getPublicNums(nums1, nums3));
-        ans.addAll(getPublicNums(nums2, nums3));
-        return ans.stream().collect(Collectors.toList());
-    }
-
-    public Set<Integer> getPublicNums (int[] nums1, int[] nums2) {
-        Set<Integer> set1 = new HashSet<>();
-        Set<Integer> ans = new HashSet<>();
-        for (int num : nums1) {
-            set1.add(num);
-        }
-        for (int num : nums2) {
-            if (set1.contains(num)) {
-                ans.add(num);
+        int[] ns1 = getNums(nums1);
+        int[] ns2 = getNums(nums2);
+        int[] ns3 = getNums(nums3);
+        List<Integer> ans = new ArrayList<>();
+        for (int i = 1; i < 101; i++) {
+            if (ns1[i] + ns2[i] + ns3[i] > 1) {
+                ans.add(i);
             }
         }
         return ans;
+    }
+
+    public int[] getNums (int[] nums) {
+        int[] arr = new int[101];
+        for (int n : nums) {
+            arr[n] = 1;
+        }
+        return arr;
     }
 
 }
