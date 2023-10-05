@@ -52,11 +52,17 @@ public class Solution292 {
         if (nums[0] >= nums[n - 1]) {
             return isCreasing(0, n - 2, nums) || isCreasing(1, n - 1, nums);
         }
+        boolean deleted = false; // 初始为未删除状态
         for (int i = 0; i < n - 1; i++) {
             if (nums[i] >= nums[i + 1]) {
-                List<Integer> l1 = newNumList(i, nums);
-                List<Integer> l2 = newNumList(i + 1, nums);
-                return isCreasing(l1) || isCreasing(l2);
+                if (!deleted) {
+                    // i - 1 < 0 表示大数在开头，删除即可；nums[i] >= nums[i + 1] > nums[i - 1] 表示i为峰谷，删除即可
+                    if (i - 1 < 0 || nums[i + 1] > nums[i - 1]) deleted = true;
+                    // i + 2 >= n 表示小数在最尾，删除即可；nums[i + 2] > nums[i] >= nums[i + 1] 表示i为峰底，删除即可
+                    else if (i + 2 >= n || nums[i + 2] > nums[i]) deleted = true;
+                    // 其他情况不能删除
+                    else return false;
+                } else return false;
             }
         }
         return true;
@@ -69,25 +75,6 @@ public class Solution292 {
             }
         }
         return true;
-    }
-
-    public boolean isCreasing(List<Integer> nums) {
-        for (int i = 0; i < nums.size() - 1; i++) {
-            if (nums.get(i) >= nums.get(i + 1)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public List<Integer> newNumList(int excludeIndex, int[] nums) {
-        List<Integer> newNumList = new ArrayList<>();
-        for (int i = 0; i < nums.length; i++) {
-            if (i != excludeIndex) {
-                newNumList.add(nums[i]);
-            }
-        }
-        return newNumList;
     }
 
     public static void main(String[] args) {
