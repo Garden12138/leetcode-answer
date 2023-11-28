@@ -39,18 +39,11 @@ package 判断两个事件是否存在冲突;
 public class Solution346 {
 
     public boolean haveConflict(String[] event1, String[] event2) {
-        int e1Start = toInt(event1[0]), e1End = toInt(event1[1]);
-        int e2Start = toInt(event2[0]), e2End = toInt(event2[1]);
-        return !(e1End < e2Start || e2End < e1Start);
-    }
-
-    private int toInt(String str) {
-        StringBuffer sb = new StringBuffer();
-        sb.append(str.charAt(0));
-        sb.append(str.charAt(1));
-        sb.append(str.charAt(3));
-        sb.append(str.charAt(4));
-        return Integer.valueOf(sb.toString()).intValue();
+        if (event1[1].compareTo(event2[0]) < 0 || event2[1].compareTo(event1[0]) < 0) {
+            return false;
+        } else {
+            return true;
+        }
     }
 
 }
