@@ -30,19 +30,15 @@ package 机器人能否返回原点;
 public class Solution353 {
 
     public boolean judgeCircle(String moves) {
-        int x = 0, y = 0;
+        // move奇数一定不能回到原点
+        if ((moves.length() & 1) > 0) {
+            return false;
+        }
+        int[] hash = new int['Z'];
         for (char ch : moves.toCharArray()) {
-            if (ch == 'U') {
-                y++;
-            } else if (ch == 'D') {
-                y--;
-            } else if (ch == 'L') {
-                x--;
-            } else {
-                x++;
-
-            }        }
-        return x == 0 && y == 0;
+            hash[ch]++;
+        }
+        return hash['U'] == hash['D'] && hash['L'] == hash['R'];
     }
 
 }
